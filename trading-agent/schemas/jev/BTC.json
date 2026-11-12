@@ -1,0 +1,57 @@
+{
+  "symbol": "BTC",
+  "version": 1,
+  "compiled": "2026-11-12",
+  "allowed_sides": [
+    "long",
+    "short"
+  ],
+  "thesis": "Regime anchor. Price is at its 200-day average after a 28% drawdown while stablecoin supply contracts and a December hike is priced. No directional thesis; trade only clear intraday structure in either direction.",
+  "invalidation": [
+    "Not applicable: this is the regime instrument, not a thesis position."
+  ],
+  "questions": {
+    "regime": {
+      "type": "choice",
+      "instructions": "Which short-term market regime does this BTC snapshot show? Judge only from the numbers. The state is one order-book snapshot. Fields: mid price; spr_bps = bid/ask spread in bps; imb1 and imb5 = (bid size - ask size)/(sum) at the top 1 and top 5 levels, -1..1, positive means more resting bids; micro_bps = size-weighted microprice minus mid in bps; dep10_bid_usd and dep10_ask_usd = resting USD within 10 bps of mid; retN_bps = return over the last N closed one-minute bars in bps; rv15_bps and rv60_bps = standard deviation of one-minute returns over 15 and 60 bars in bps; upd_last_bar = book updates in the last bar; pos_pct_eq = our position as a percent of equity (signed); upnl_bps = unrealised P&L on it; dd_pct = our drawdown from peak equity in percent; day_pnl_pct = today's P&L in percent. null means not enough history yet.",
+      "criteria": {
+        "trending": "Returns over 5, 15 and 60 bars share one sign and the 15-bar return is large relative to rv15_bps",
+        "mean_reverting": "Returns over different horizons disagree in sign or are small relative to rv15_bps, with a normal spread",
+        "high_vol": "rv15_bps is well above rv60_bps or the spread is several times its usual width, but the book is still two-sided",
+        "crisis": "Extreme one-sided move with a very wide spread or almost no resting depth on one side"
+      }
+    },
+    "direction": {
+      "type": "choice",
+      "instructions": "Over the next 15 one-minute bars, which way is the BTC mid price more likely to move by more than the spread? Judge only from the numbers. The state is one order-book snapshot. Fields: mid price; spr_bps = bid/ask spread in bps; imb1 and imb5 = (bid size - ask size)/(sum) at the top 1 and top 5 levels, -1..1, positive means more resting bids; micro_bps = size-weighted microprice minus mid in bps; dep10_bid_usd and dep10_ask_usd = resting USD within 10 bps of mid; retN_bps = return over the last N closed one-minute bars in bps; rv15_bps and rv60_bps = standard deviation of one-minute returns over 15 and 60 bars in bps; upd_last_bar = book updates in the last bar; pos_pct_eq = our position as a percent of equity (signed); upnl_bps = unrealised P&L on it; dd_pct = our drawdown from peak equity in percent; day_pnl_pct = today's P&L in percent. null means not enough history yet.",
+      "criteria": {
+        "long": "Recent returns, book imbalance and microprice all lean upward",
+        "short": "Recent returns, book imbalance and microprice all lean downward",
+        "neutral": "The signals conflict, are weak, or there is not enough history"
+      }
+    },
+    "toxic_flow": {
+      "type": "noul",
+      "instructions": "The resting liquidity in this BTC snapshot is likely to be run over by informed or aggressive flow in the next few bars: the microprice is far from mid, depth is thin on the side the price is moving toward, and update activity is elevated. The state is one order-book snapshot. Fields: mid price; spr_bps = bid/ask spread in bps; imb1 and imb5 = (bid size - ask size)/(sum) at the top 1 and top 5 levels, -1..1, positive means more resting bids; micro_bps = size-weighted microprice minus mid in bps; dep10_bid_usd and dep10_ask_usd = resting USD within 10 bps of mid; retN_bps = return over the last N closed one-minute bars in bps; rv15_bps and rv60_bps = standard deviation of one-minute returns over 15 and 60 bars in bps; upd_last_bar = book updates in the last bar; pos_pct_eq = our position as a percent of equity (signed); upnl_bps = unrealised P&L on it; dd_pct = our drawdown from peak equity in percent; day_pnl_pct = today's P&L in percent. null means not enough history yet."
+    },
+    "setup_quality": {
+      "type": "score",
+      "instructions": "How clean is the short-term long or short entry setup in this BTC snapshot? Judge only from the numbers. The state is one order-book snapshot. Fields: mid price; spr_bps = bid/ask spread in bps; imb1 and imb5 = (bid size - ask size)/(sum) at the top 1 and top 5 levels, -1..1, positive means more resting bids; micro_bps = size-weighted microprice minus mid in bps; dep10_bid_usd and dep10_ask_usd = resting USD within 10 bps of mid; retN_bps = return over the last N closed one-minute bars in bps; rv15_bps and rv60_bps = standard deviation of one-minute returns over 15 and 60 bars in bps; upd_last_bar = book updates in the last bar; pos_pct_eq = our position as a percent of equity (signed); upnl_bps = unrealised P&L on it; dd_pct = our drawdown from peak equity in percent; day_pnl_pct = today's P&L in percent. null means not enough history yet.",
+      "criteria": [
+        "No setup: signals conflict or history is missing",
+        "Weak: one signal leans the right way, the others are flat or opposed",
+        "Good: returns and book imbalance agree, spread is tight, volatility is ordinary",
+        "Excellent: returns across horizons, imbalance at 1 and 5 levels and microprice all agree, with a tight spread and deep book"
+      ]
+    },
+    "risk_state": {
+      "type": "choice",
+      "instructions": "How much risk room do the account fields in this BTC snapshot show? Use pos_pct_eq, upnl_bps, dd_pct and day_pnl_pct. The state is one order-book snapshot. Fields: mid price; spr_bps = bid/ask spread in bps; imb1 and imb5 = (bid size - ask size)/(sum) at the top 1 and top 5 levels, -1..1, positive means more resting bids; micro_bps = size-weighted microprice minus mid in bps; dep10_bid_usd and dep10_ask_usd = resting USD within 10 bps of mid; retN_bps = return over the last N closed one-minute bars in bps; rv15_bps and rv60_bps = standard deviation of one-minute returns over 15 and 60 bars in bps; upd_last_bar = book updates in the last bar; pos_pct_eq = our position as a percent of equity (signed); upnl_bps = unrealised P&L on it; dd_pct = our drawdown from peak equity in percent; day_pnl_pct = today's P&L in percent. null means not enough history yet.",
+      "criteria": {
+        "safe": "Drawdown under 5 percent, day P&L better than -1 percent, and position under 10 percent of equity",
+        "near_limit": "Drawdown between 5 and 10 percent, or day P&L between -1 and -2 percent, or position above 10 percent of equity",
+        "reduce": "Drawdown above 10 percent, or day P&L worse than -2 percent"
+      }
+    }
+  }
+}
