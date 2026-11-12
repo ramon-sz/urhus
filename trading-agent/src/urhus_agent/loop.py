@@ -52,7 +52,9 @@ class Agent:
     trades: dict[str, OpenTrade] = field(default_factory=dict)
     _last_bar: dict = field(default_factory=dict)
 
-    def on_book(self, symbol: str, ev: BookEvent) -> None:
+    def on_book(self, symbol: str, ev: BookEvent, recv_ms: int | None = None) -> None:
+        """``recv_ms`` is the local receive time. Book age (and so the stale-data limit) is
+        measured against it; without it the age would compare the exchange clock to itself."""
         eng = self.engines.setdefault(symbol, StateEngine(symbol))
         if not eng.on_book(ev):
             return
@@ -61,7 +63,7 @@ class Agent:
         equity = pb.equity()
         self.broker.risk.mark(ev.ts, equity)
         eng.on_account(ev.ts, pb.positions.get(symbol, 0.0), pb.entry_px.get(symbol, 0.0), equity)
-        snap_fast = eng.snapshot(ev.ts)
+        snap_fast = eng.snapshot(max(ev.ts, recv_ms or 0))
         self._manage_exit(symbol, ev.ts, snap_fast, len(eng._bars))
         bar = ev.ts // eng.bar_ms
         if bar == self._last_bar.get(symbol) or not eng.ready():

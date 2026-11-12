@@ -59,7 +59,7 @@ def cmd_paper(a: argparse.Namespace) -> int:
     while time.time() < deadline:
         for sym in symbols:
             try:
-                agent.on_book(sym, fetch_book(sym))
+                agent.on_book(sym, fetch_book(sym), int(time.time() * 1000))
             except Exception as e:                      # feed errors never crash the loop
                 errors += 1
                 agent.journal.write("feed_error", ts=int(time.time() * 1000), symbol=sym, error=repr(e))

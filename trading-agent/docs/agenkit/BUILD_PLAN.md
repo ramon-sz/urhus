@@ -12,7 +12,7 @@ artefacts at fixed paths so `/agenkit` can pick the project up once a key is act
 | 1 | Orient | `research/2026-11-12-market-research.md` | Regime call and the eight finalists | done, awaiting approval |
 | 2 | Spec | `README.md` (contract), `schemas/jev/*.json`, `scripts/compile_schemas.py` | Schema wording; allowed side per symbol | done, awaiting approval |
 | 3 | Architecture | `README.md` §Architecture; module boundaries below | Brain/reflex split; what code owns | done |
-| 4 | Build, test-first | `src/urhus_agent/*.py`, `tests/*.py` | `pytest` green | done: 45 tests pass |
+| 4 | Build, test-first | `src/urhus_agent/*.py`, `tests/*.py` | `pytest` green | done: 46 tests pass |
 | 5 | Review | `README.md` §Known limits; "What could I be wrong about" in the hand-off | Findings accepted or fixed | done once; repeat nightly |
 | 6 | Ship | paper → shadow → small live | Each step below | **open** |
 

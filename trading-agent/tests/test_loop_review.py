@@ -145,3 +145,14 @@ def test_review_uses_only_later_rows_and_never_touches_limits():
     for r in rows:
         r["decision"] = {"stop_bps": 5000.0, "take_bps": 9000.0}
     assert review.resolve(rows, horizon=15)[0]["win"] is None      # neither level reached yet: unresolved
+
+
+def test_stale_feed_blocks_entries_using_local_receive_time(tmp_path):
+    a = agent(tmp_path, FixedJudge())
+    for e in stream(n_bars=40, vol_bps=1.0):
+        a.on_book("HYPE", e, recv_ms=e.ts + 9_000)                 # every book arrives 9s late
+    rows = [json.loads(l) for l in a.journal.path.read_text().splitlines()]
+    d = [r for r in rows if r["kind"] == "decision"]
+    assert d and all(r["snapshot"]["age_ms"] == 9_000 for r in d)
+    assert not any(r.get("fill") for r in rows)
+    assert any(r.get("risk_reason", "").startswith("stale book") for r in d)

@@ -63,7 +63,7 @@ The snapshot is capped at 1,000 characters, which bounds it under 400 tokens at 
 
 ```bash
 python -m venv .venv && .venv/bin/pip install -e '.[dev]'
-.venv/bin/python -m pytest -q                       # 45 tests
+.venv/bin/python -m pytest -q                       # 46 tests
 .venv/bin/python scripts/compile_schemas.py         # regenerate schemas/jev/*.json
 .venv/bin/python -m urhus_agent.cli validate
 export TYPESAFE_API_KEY=...                         # from console.typesafe.ai
