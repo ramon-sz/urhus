@@ -67,7 +67,10 @@ Prendre la couleur finale dans l'image du projet.
 ### Maison (éditorial clair)
 - Papier gris neutre `#e8e6e0`, encre `#221c1b`, bouton `#6e1f2e`. Éviter le crème chaud et la
   serif très contrastée : c'est l'habillage que tout le monde génère.
-- Titre en serif de caractère (GFS Didot), 72 à 96 px. Texte courant et boutons sans empattement.
+- Titre en serif de caractère qui a un vrai gras (Old Standard TT 700, police d'étiquette ancienne), 72 à 90 px.
+  Texte courant et boutons sans empattement.
+- Gras réservé à ce qu'on cherche des yeux : titres, noms de vins, prix, valeurs des faits, choix actif. Les
+  intitulés, légendes et descriptions restent en maigre, sinon plus rien ne ressort.
 - La moitié de l'écran est une photo de table ou de lieu, à fond perdu, sans coin arrondi.
 - Bandeau de couleur pleine en bas de l'écran pour la sélection du moment.
 - Chaque photo de lieu porte en légende le lieu réel. Angles de 3 px sur les boutons, 0 sur les photos.
