@@ -122,4 +122,21 @@ Capturer chaque écran à 1440 × 900 et 390 × 844, puis comparer aux sept poin
 image dominante, fond raccordé, titre à 4 fois le texte, un accent, une action pleine,
 sélection par contour, série cohérente. Contraste du texte à 4,5 au moins.
 
-Exemple complet du registre Atelier : `devis/index.html`.
+Exemples complets : `devis/index.html` (Atelier) et `maison-verane/index.html` (Maison).
+
+## Images du registre Maison
+
+Dans `scripts/maison/`, lancés depuis un dossier de travail contenant `vin/`, dans cet ordre
+(les suivants utilisent les fichiers des précédents) :
+
+1. `etiq.py <préfixe woff2>` : étiquettes et polices.
+2. `paysage.py large|domaine|rangs l h spp vin/x.png`, puis `grade.py vin/x.png vin/g_x.png horizon`
+   (horizon : large .53, domaine .60, rangs .42).
+3. `hero.py l h spp sortie.png` : bouteille inclinée, arches de verre, soie. Lit `vin/g_large.png`.
+4. `photo.py b_NOM|f_NOM|chai|mur|raisin|verre|flutes|carafe|couchee l h spp sortie.png` :
+   `b_` bouteille droite et `f_` contre-plongée sont sur fond transparent.
+5. `coin.py haut|bas l h spp sortie.png` : soies de coin, fond transparent.
+
+Le feuillage est lent : 1500 × 1000 à 24 échantillons suffit, le débruitage fait le reste.
+Ce qui rapproche le plus du modèle : rouge très sombre tirant sur le mauve, vignes peu
+saturées, capsule presque noire. Un rouge vif fait tout de suite image de synthèse.
