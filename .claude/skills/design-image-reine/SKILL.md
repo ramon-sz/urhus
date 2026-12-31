@@ -23,7 +23,7 @@ icônes partout), l'interface parle trop fort. S'il ne reste presque rien, c'est
    phrase. L'écart de taille avec le texte courant est de 4 à 5 fois, sans palier entre.
 4. **Une seule couleur d'accent, prise dans l'image**, à 5 % de la surface ou moins.
    Les photos sont étalonnées ensemble pour ne rien ajouter.
-5. **Une action pleine par écran**, en pilule. Les autres sont au trait ou en texte.
+5. **Une action pleine par écran**. Les autres sont au trait ou en texte.
 6. **La sélection se voit par un contour clair et une coche**, sans changer le fond.
 7. **Les écrans forment une série** : même grille, même barre du haut, même place du
    titre. Seuls l'image et le contenu du panneau changent.
@@ -65,23 +65,30 @@ Prendre la couleur finale dans l'image du projet.
 - Bouton « Continuer » blanc plein ; trait de progression discret en bas à gauche.
 
 ### Maison (éditorial clair)
-- Fond papier `#ebe4d2` (plus neutre en vrai), encre presque noire, bouton `#7a2a32`.
-- Titre en serif légère, 72 à 110 px, interligne proche de 1. Texte courant en serif aussi.
-- Le produit est immense, incliné, coupé en haut ou en bas, devant une arche ou un drapé
-  qui répète sa couleur. Le paysage d'origine est derrière.
+- Papier gris neutre `#e8e6e0`, encre `#221c1b`, bouton `#6e1f2e`. Éviter le crème chaud et la
+  serif très contrastée : c'est l'habillage que tout le monde génère.
+- Titre en serif de caractère (GFS Didot), 72 à 96 px. Texte courant et boutons sans empattement.
+- La moitié de l'écran est une photo de table ou de lieu, à fond perdu, sans coin arrondi.
 - Bandeau de couleur pleine en bas de l'écran pour la sélection du moment.
-- Pages suivantes : le même drapé revient en coin, comme une signature.
+- Chaque photo de lieu porte en légende le lieu réel. Angles de 3 px sur les boutons, 0 sur les photos.
+- Titres concrets (« Six vins, de Bordeaux à Reims. »), jamais de promesse vague.
 
 ## Obtenir l'image (à faire en premier)
 
 Sans bonne image, ce style ne tient pas. Dans l'ordre :
 
 1. **Photos réelles du client**, recadrées serré, assombries, étalonnées ensemble.
-2. **Rendu 3D** avec les scripts de `scripts/` (Blender en module Python, sans interface) :
+2. **Photos libres de droits, réelles** (Open Images, Flickr en CC BY 2.0). Voir « Vraies photos ».
+   C'est le choix par défaut dès qu'on montre un lieu, un objet du commerce ou un aliment.
+3. **Rendu 3D**, seulement pour une matière en gros plan (tissu, drapé), avec les scripts de `scripts/` (Blender en module Python, sans interface) :
    drapés, tissus, laine bouclée, canapé, matelas, tapis, siège. Voir plus bas.
-3. **Génération d'image**, si l'utilisateur accepte d'y dépenser des crédits. Décrire la
+4. **Génération d'image**, si l'utilisateur accepte d'y dépenser des crédits. Décrire la
    lumière avant l'objet : « macro de [matière], pli sculptural, lumière rasante chaude
    venant de l'arrière gauche, fond graphite sans couture, ombres profondes, 85 mm ».
+
+Leçon apprise : la première version de `maison-verane` était tout en 3D (soies, arches, vignes
+calculées) et a été jugée « trop IA ». Un paysage, un verre ou une bouteille en 3D se repère
+tout de suite. Les vraies photos ont réglé le problème.
 
 Ne jamais remplacer l'image par un dégradé, une forme floue ou une illustration vectorielle.
 Un rendu montre un support, pas une prestation : ne pas le présenter comme une réalisation.
@@ -124,19 +131,27 @@ sélection par contour, série cohérente. Contraste du texte à 4,5 au moins.
 
 Exemples complets : `devis/index.html` (Atelier) et `maison-verane/index.html` (Maison).
 
-## Images du registre Maison
+## Vraies photos
 
-Dans `scripts/maison/`, lancés depuis un dossier de travail contenant `vin/`, dans cet ordre
-(les suivants utilisent les fichiers des précédents) :
+Dans `scripts/photo/`. Dossier de travail : `oi/im/` (photos), `ph/` et `ph/out/` (sorties),
+`polices/` (fichiers woff2 des paquets npm `@fontsource/*`, rangés `<police>/package/files/`).
 
-1. `etiq.py <préfixe woff2>` : étiquettes et polices.
-2. `paysage.py large|domaine|rangs l h spp vin/x.png`, puis `grade.py vin/x.png vin/g_x.png horizon`
-   (horizon : large .53, domaine .60, rangs .42).
-3. `hero.py l h spp sortie.png` : bouteille inclinée, arches de verre, soie. Lit `vin/g_large.png`.
-4. `photo.py b_NOM|f_NOM|chai|mur|raisin|verre|flutes|carafe|couchee l h spp sortie.png` :
-   `b_` bouteille droite et `f_` contre-plongée sont sur fond transparent.
-5. `coin.py haut|bas l h spp sortie.png` : soies de coin, fond transparent.
+1. **Chercher.** Étiquettes et métadonnées d'Open Images V6 :
+   `https://storage.googleapis.com/openimages/2018_04/{test,validation}/…-images-with-rotation.csv` et
+   `…/v6/oidv6-train-images-with-labels-with-rotation.csv` (gros : le lire au fil de l'eau avec awk).
+   Les images : `https://open-images-dataset.s3.amazonaws.com/{split}/{ID}.jpg`.
+2. **Trier à l'œil** avec `planche.py sortie.png liste.txt début n` (lancé depuis `oi/`), une planche contact.
+   Écarter les personnes reconnaissables, les logos et les photos au flash.
+3. **Étalonner** avec `img.py` : saturation 0,75 à 0,9, verts calmés, recadrage, WebP.
+4. **Bouteilles** : `etiq.py` dessine l'étiquette (vignette gravée à partir d'une photo), `f1.py` détoure la
+   vraie bouteille, retire la marque d'origine et pose la nouvelle étiquette sur le cylindre. `bout.py` = outils.
+   Dessiner l'étiquette aux proportions de l'arc déroulé, sinon elle paraît étirée.
+5. **Créditer.** CC BY 2.0 demande l'auteur, le titre, le lien, la licence et la mention des retouches :
+   un `<details>` « Crédits photo » en pied de page. Dire que les lieux n'ont aucun lien avec le site.
 
-Le feuillage est lent : 1500 × 1000 à 24 échantillons suffit, le débruitage fait le reste.
-Ce qui rapproche le plus du modèle : rouge très sombre tirant sur le mauve, vignes peu
-saturées, capsule presque noire. Un rouge vif fait tout de suite image de synthèse.
+Les identifiants, contours et recadrages dans `f1.py` et `img.py` sont ceux de `maison-verane` : les remplacer.
+
+## Images 3D (en dernier recours)
+
+`scripts/maison/` contient l'ancienne méthode Blender (étiquettes, vignes, soies, bouteilles). Elle ne
+sert plus à `maison-verane`. À réserver aux matières en gros plan.
