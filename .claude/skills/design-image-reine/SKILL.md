@@ -151,7 +151,20 @@ Dans `scripts/photo/`. Dossier de travail : `oi/im/` (photos), `ph/` et `ph/out/
 
 Les identifiants, contours et recadrages dans `f1.py` et `img.py` sont ceux de `maison-verane` : les remplacer.
 
-## Images 3D (en dernier recours)
+## Une image reine en 3D, dans un vrai décor
 
-`scripts/maison/` contient l'ancienne méthode Blender (étiquettes, vignes, soies, bouteilles). Elle ne
-sert plus à `maison-verane`. À réserver aux matières en gros plan.
+Une seule image 3D par site, l'ouverture, et seulement si le client la demande : sur `maison-verane`, la
+bouteille inclinée entre deux arches a été redemandée après le passage aux photos. Ce qui la fait tenir :
+
+- **Le décor est une vraie photo.** `scripts/maison/fond.py` prend un coteau, refait le ciel en dégradé rose
+  et réchauffe la lumière. La vigne et la maison calculées étaient ce qui faisait « IA ».
+- **L'étiquette est celle des vraies bouteilles** (`photo/etiq.py`), au même format.
+- **Verre noir, capsule presque noire**, un seul reflet net sur l'épaule. Le décor ne se reflète pas dans les
+  arches (`visible_glossy=False`), sinon elles ont l'air en bois.
+- `scripts/maison/hero.py l h spp sortie.png b` rend la scène (1720 × 1376 à 56 échantillons), depuis le
+  dossier de travail (`vin/fond.png` et `vin/e_cypres.png` écrits par `fond.py`). Tester à 560 × 448, 8 échantillons.
+- `grain.py` ajoute le grain de photo et convertit en WebP.
+- Dire en pied de page que cette image est une image de synthèse.
+
+Les autres scripts de `scripts/maison/` (vignes, soies, verres) sont l'ancienne méthode : ne plus les utiliser
+pour un lieu ou un objet courant.

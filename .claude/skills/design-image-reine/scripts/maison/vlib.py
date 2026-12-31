@@ -110,7 +110,7 @@ def tour(p,mat,parent,seg=128):
     me=bpy.data.meshes.new('t'); me.from_pydata(v,[],f); me.polygons.foreach_set('use_smooth',[True]*len(f)); o=obj(me,mat); o.parent=parent; return o
 def verre(kind):
     m=bpy.data.materials.new('v'); m.use_nodes=True; b=m.node_tree.nodes['Principled BSDF']; b.inputs['Roughness'].default_value=.035; b.inputs['IOR'].default_value=1.52; b.inputs['Coat Weight'].default_value=.6; b.inputs['Coat Roughness'].default_value=.02
-    col,tr,em={'noir':((.010,.012,.007),0,0),'feuille':((.16,.15,.035),.0,0),'rose':((.80,.30,.20),.0,0)}[kind]
+    col,tr,em={'noir':((.003,.003,.003),0,0),'feuille':((.16,.15,.035),.0,0),'rose':((.80,.30,.20),.0,0)}[kind]
     b.inputs['Base Color'].default_value=(*col,1); b.inputs['Transmission Weight'].default_value=tr
     if kind!='noir': # verre clair plein : la lumière traverse et ressort diffuse
         b.inputs['Subsurface Weight'].default_value=1; b.inputs['Subsurface Radius'].default_value=(.9,.6,.3); b.inputs['Subsurface Scale'].default_value=.5
