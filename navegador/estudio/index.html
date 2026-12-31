@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estudio de imágenes 9:16</title>
+<style>
+@font-face { font-family: "Archivo Black"; src: url("archivo-black.woff2") format("woff2"); }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: #FBF9FA; color: #0C3B23; font: 16px/1.5 Archivo, Helvetica, Arial, sans-serif; }
+main { max-width: 960px; margin: 0 auto; padding: 32px 20px; display: grid; gap: 40px; grid-template-columns: minmax(0, 1fr) minmax(0, 380px); }
+h1 { font: 400 30px/1.1 "Archivo Black", Arial, sans-serif; margin: 0 0 24px; }
+label { display: block; font-weight: 700; margin-bottom: 18px; }
+input, textarea { display: block; width: 100%; margin-top: 6px; padding: 11px 12px; font: inherit; font-weight: 400; color: inherit; background: #fff; border: 1px solid #436B51; border-radius: 6px; }
+textarea { resize: vertical; min-height: 76px; }
+button, a { display: inline-block; min-height: 46px; padding: 11px 20px; font: inherit; font-weight: 700; border-radius: 6px; border: 0; cursor: pointer; text-decoration: none; }
+button { background: #276237; color: #fff; }
+a { background: #EEC839; color: #0C3B23; margin-left: 8px; }
+:focus-visible { outline: 3px solid #EEC839; outline-offset: 2px; }
+[hidden] { display: none; }
+canvas { display: block; width: 100%; height: auto; background: #E4F0E7; border-radius: 6px; }
+#aviso { min-height: 24px; margin: 14px 0 0; }
+@media (max-width: 720px) { main { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main>
+  <form>
+    <h1>Imagen vertical para TikTok y Reels</h1>
+    <label>Foto<input type="file" id="foto" accept="image/*" required></label>
+    <label>Título<input id="titulo" maxlength="60" required></label>
+    <label>Texto<textarea id="texto" maxlength="140"></textarea></label>
+    <label>Firma<input id="firma" maxlength="40"></label>
+    <button>Crear imagen</button><a id="bajar" download="imagen.png" hidden>Descargar</a>
+    <p id="aviso" role="status"></p>
+  </form>
+  <canvas id="lienzo" width="1080" height="1920" aria-label="Vista previa"></canvas>
+</main>
+<script>
+const $ = id => document.getElementById(id), W = 1080, H = 1920, c = $('lienzo').getContext('2d');
+// Zona que TikTok no tapa: 16-70 % de alto, 6 % por la izquierda y 13 % por la derecha.
+const ZONA = { x: W * .06, ancho: W * .81, y: H * .16, fin: H * .70 };
+
+function lineas(texto) {
+  const salida = []; let actual = '';
+  for (const palabra of texto.split(/\s+/).filter(Boolean)) {
+    const prueba = actual ? actual + ' ' + palabra : palabra;
+    if (actual && c.measureText(prueba).width > ZONA.ancho) { salida.push(actual); actual = palabra; }
+    else actual = prueba;
+  }
+  if (actual) salida.push(actual);
+  return salida;
+}
+// Baja el cuerpo hasta que quepa en el ancho y en el número de líneas.
+function ajustar(texto, familia, cuerpo, minimo, max) {
+  for (;; cuerpo -= 4) {
+    c.font = cuerpo + 'px ' + familia;
+    const l = lineas(texto);
+    if (cuerpo <= minimo || (l.length <= max && l.every(x => c.measureText(x).width <= ZONA.ancho))) return { l, cuerpo };
+  }
+}
+async function crear() {
+  const foto = new Image();
+  foto.src = URL.createObjectURL($('foto').files[0]);
+  await foto.decode();
+  await document.fonts.load('40px "Archivo Black"');
+  const e = Math.max(W / foto.naturalWidth, H / foto.naturalHeight), w = foto.naturalWidth * e, h = foto.naturalHeight * e;
+  c.drawImage(foto, (W - w) / 2, (H - h) / 2, w, h);
+  URL.revokeObjectURL(foto.src);
+  const velo = c.createLinearGradient(0, 0, 0, H * .62);
+  velo.addColorStop(0, 'rgba(12,59,35,.92)'); velo.addColorStop(.62, 'rgba(12,59,35,.78)'); velo.addColorStop(1, 'rgba(12,59,35,0)');
+  c.fillStyle = velo; c.fillRect(0, 0, W, H * .62);
+
+  c.textBaseline = 'alphabetic';
+  let y = ZONA.y;
+  const pinta = (texto, familia, cuerpo, minimo, max, alto, color) => {
+    const r = ajustar(texto, familia, cuerpo, minimo, max);
+    c.fillStyle = color;
+    for (const l of r.l) { y += r.cuerpo * alto; c.fillText(l, ZONA.x, y); }
+    y += r.cuerpo * .3;
+  };
+  if ($('firma').value) { pinta($('firma').value, 'Archivo, Helvetica, Arial, sans-serif', 40, 28, 1, 1, '#EEC839'); y += 14; }
+  pinta($('titulo').value, '"Archivo Black", Arial, sans-serif', 168, 64, 3, .98, '#FBF9FA');
+  if ($('texto').value) { y += 10; pinta($('texto').value, 'Archivo, Helvetica, Arial, sans-serif', 54, 36, 4, 1.28, '#FBF9FA'); }
+  if (y > ZONA.fin) throw new Error('El texto no cabe. Acórtalo.');
+  return new Promise(ok => $('lienzo').toBlob(ok, 'image/png'));
+}
+document.querySelector('form').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  $('bajar').hidden = true; $('aviso').textContent = 'Creando imagen…';
+  try {
+    const blob = await crear();
+    if ($('bajar').href) URL.revokeObjectURL($('bajar').href);
+    $('bajar').href = URL.createObjectURL(blob); $('bajar').hidden = false;
+    $('aviso').textContent = 'Imagen lista, 1080 × 1920.';
+  } catch (e) { $('aviso').textContent = e.name === 'EncodingError' ? 'No puedo abrir esa foto. Prueba con JPG o PNG.' : e.message; }
+});
+</script>
+</body>
+</html>
