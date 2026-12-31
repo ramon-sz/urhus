@@ -1,0 +1,23 @@
+<!doctype html><meta charset=utf-8><link rel=stylesheet href=base.css>
+<style>body{width:1080px;height:1920px;position:relative}.s{position:absolute;inset:0;overflow:hidden;opacity:0}.t{position:absolute;left:72px;right:72px}
+.g::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,30,29,.55),rgba(20,30,29,0) 28%,rgba(20,30,29,0) 55%,rgba(20,30,29,.75) 82%)}
+.t{z-index:2}</style>
+<div class=s id=s0><div class="t d lamp" id=h1 style="top:520px;font-size:430px"></div><div class="t d" id=h2 style="top:1010px;font-size:118px;line-height:1.02"></div></div>
+<div class="s g" id=s1><div class=bg id=b1 style="background-image:url(macro.jpg);background-position:50% 40%"></div><div class="t d" style="top:1230px;font-size:128px;line-height:1">Deux têtes<br>qui pétrissent.</div></div>
+<div class=s id=s2 style="color:#1c2b2a"><div class=bg id=b2 style="background-image:url(sage.jpg);background-position:50% 50%"></div><div class="t d" style="top:250px;font-size:128px;line-height:1">Une chaleur<br>douce.</div><div class="t d" id=nofil style="top:1400px;font-size:128px">Pas de fil.</div></div>
+<div class="s g" id=s3><div class=bg id=b3 style="background-image:url(hero.jpg);background-position:74% 50%"></div><div class="t" style="top:1010px"><span class="d lamp" id=n style="font-size:380px;line-height:.85">15</span><div class=d style="font-size:110px;margin-top:56px">minutes pour vous.</div></div></div>
+<div class=s id=s4 style="background:#1c2b2a"><div style="position:absolute;top:0;left:0;right:0;height:930px;background:url(sage.jpg) 50% 52%/cover"></div>
+<div class="t d" id=w style="top:1010px;font-size:176px;letter-spacing:-.065em;color:#c5cfbd;white-space:nowrap">doucepause</div>
+<div class=t id=e style="top:1240px;font-size:50px;line-height:1.35">Masseur cervical chauffant sans fil<div style="display:flex;justify-content:space-between;align-items:center;margin-top:36px"><b style="font-size:88px;font-weight:600">49,90 €</b><span style="background:#fff;color:#1c2b2a;border-radius:99px;padding:28px 48px;font-weight:600;font-size:44px">Voir le masseur</span></div></div></div>
+<script>
+const H=new URLSearchParams(location.search).get('h');
+const [a,b]=H=='2'?['8 h','d’écran. La nuque s’en souvient.']:['20 h','et la nuque tire encore.'];
+h1.textContent=a;h2.textContent=b;
+const c=(x,l,h)=>Math.max(0,Math.min(1,(x-l)/(h-l))),E=x=>1-Math.pow(1-x,4);
+const T=[0,2.8,5.8,8.6,11.6,15.2];
+window.seek=t=>{for(let i=0;i<5;i++){const e=document.getElementById('s'+i),o=i==0?1:(t>=T[i]?1:0);e.style.opacity=t>=T[i+1]?0:o;}
+const rise=(e,s,d=.6)=>{const p=E(c(t,s,s+d));e.style.opacity=p;e.style.transform=`translateY(${(1-p)*50}px)`};
+h1.style.transform=`scale(${1+.03*t/3})`;h1.style.transformOrigin='0 60%';rise(h2,.7);
+b1.style.transform=`scale(${1.02+.035*(t-2.8)})`;b2.style.transform=`scale(${1.10-.02*(t-5.8)})`;b3.style.transform=`scale(${1.0+.018*(t-8.6)})`;b3.style.transformOrigin='60% 50%';
+rise(nofil,7);n.textContent=Math.round(15*E(c(t,8.7,10.2)));rise(w,11.8);rise(e,12.2)};
+seek(0)</script>

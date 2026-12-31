@@ -1,0 +1,8 @@
+<!doctype html><meta charset=utf-8><link rel=stylesheet href=base.css><style>body{position:relative;width:100vw;height:100vh}.t{position:absolute;left:72px;right:72px;z-index:2}.w{font-size:56px;color:#fff}
+body.a .bg::after,body.b .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,30,29,.5),rgba(20,30,29,0) 30%,rgba(20,30,29,0) 45%,rgba(20,30,29,.85) 88%)}
+body.c{background:#c5cfbd;color:#1c2b2a}body.c .w{color:#1c2b2a}.p{display:flex;justify-content:space-between;align-items:flex-end;font-size:40px;font-weight:600;margin-top:36px}
+</style><div class=bg></div><div class="t d w" id=w>doucepause</div><div class=t id=m><div class=d id=h></div><div class=p><span id=l></span><span id=r></span></div></div>
+<script>const k=new URLSearchParams(location.search).get('k'),st=innerHeight>1500;document.body.className=k;
+const D={a:['hero.jpg','74% 50%','Posez<br>la journée.','Masseur cervical chauffant','49,90 €'],b:['macro.jpg','50% 40%','Deux têtes<br>qui pétrissent.','Chaleur douce, sans fil','49,90 €'],c:['duo.jpg','52% 50%','Un pour vous,<br>un à offrir.','Le duo, livraison offerte','84,90 €']}[k];
+const B=document.querySelector('.bg');B.style.backgroundImage=`url(${D[0]})`;B.style.backgroundPosition=D[1];h.innerHTML=D[2];l.textContent=D[3];r.textContent=D[4];h.style.fontSize=(k=='a'?158:k=='b'?140:138)+'px';
+w.style.top=(st?270:64)+'px';m.style.bottom=(st?400:72)+'px';if(k=='c'){B.style.inset=st?'400px 0 auto 0':'170px 0 auto 0';B.style.height=st?'720px':'690px'}</script>

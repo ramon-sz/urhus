@@ -1,0 +1,7 @@
+@font-face{font-family:Syne;src:url(syne.ttf);font-weight:400 800}
+@font-face{font-family:Figtree;src:url(figtree.ttf);font-weight:300 900}
+*{box-sizing:border-box;margin:0}
+body{font-family:Figtree;color:#fff;background:#1c2b2a;overflow:hidden}
+.d{font-family:Syne;font-weight:500;letter-spacing:-.055em;line-height:.95}
+.bg{position:absolute;inset:0;background-size:cover}
+.lamp{color:#efb669}
