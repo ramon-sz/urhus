@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Maison Vérane</title>
 <meta name="claude:search" content="Site de démonstration d'une maison de vin imaginaire : accueil, cave à filtrer, fiche de vin avec profil de goût, questionnaire pour choisir selon le moment, et sélection personnelle. Papier clair, grande serif fine, bouteille géante, arches et soie bordeaux. Aussi appelé boutique de vin ou caviste en ligne.">
 <meta name="description" content="Six vins choisis pour leur terre et leur caractère. Maquette de site pour une maison de vin.">
@@ -105,7 +105,7 @@ header nav a[aria-current]::after{transform:translateX(-50%)}header nav a:hover{
 #p-moment .gauche{position:relative;padding:44px 24px 0 var(--gx)}#p-moment h1{font-size:clamp(44px,4.7vw,74px)}#p-moment .gauche p{margin-top:22px;font-size:21px;max-width:26ch}
 .paysage{position:absolute;z-index:-1;left:0;bottom:0;width:100%;height:56%;object-fit:cover;object-position:58% 100%;-webkit-mask:linear-gradient(transparent,#000 42%);mask:linear-gradient(transparent,#000 42%)}
 .droite{position:relative;padding:92px 0 118px}
-.droite .soie.h{right:0;top:0;width:58%;height:128px;object-fit:cover;object-position:60% 0}.droite .soie.b{left:0;bottom:0;width:74%;height:158px;object-fit:cover;object-position:50% 0}
+.droite .soie.h{right:0;top:0;width:66%;height:128px;object-fit:cover;object-position:100% 38%}.droite .soie.b{left:0;bottom:0;width:74%;height:158px;object-fit:cover;object-position:50% 0}
 .panneau{background:var(--clair);padding:30px var(--gx) 30px clamp(24px,3vw,46px);min-height:100%;display:flex;flex-direction:column}
 .pas{display:flex;gap:clamp(16px,4vw,62px)}.pas button{min-width:44px;display:flex;align-items:center;gap:11px;min-height:44px;color:var(--doux)}.pas button:disabled{cursor:default}
 .pas i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--filet);font-style:normal;font-size:14px}.pas [aria-current]{color:var(--encre)}.pas [aria-current] i{background:var(--encre);color:var(--clair)}.pas .fait i{background:var(--vin);color:#fff}
@@ -124,7 +124,7 @@ header nav a[aria-current]::after{transform:translateX(-50%)}header nav a:hover{
 #p-selection .gauche{position:relative;padding:44px 26px 170px var(--gx)}#p-selection h1{font-size:clamp(44px,4.7vw,74px)}
 .lignes{margin-top:30px;border-top:1px solid var(--filet)}.lignes li{padding:13px 0;border-bottom:1px solid var(--filet);display:grid;grid-template-columns:minmax(0,1fr) auto;line-height:1.2}.lignes small{grid-column:1/-1;font-size:17px;color:var(--doux)}.lignes b{font:500 16px var(--sans)}
 .total{display:flex;justify-content:space-between;align-items:baseline;margin:20px 0 18px}.total b{font-weight:400;font-size:42px}
-#p-selection .soie.h{right:0;top:-46px;width:60%;height:116px;object-fit:cover;object-position:100% 0}#p-selection .soie.b{left:0;bottom:0;width:112%;max-width:none;height:150px;object-fit:cover;object-position:18% 0}
+#p-selection .soie.h{right:0;top:-46px;width:60%;height:116px;object-fit:cover;object-position:100% 23%}#p-selection .soie.b{left:0;bottom:0;width:112%;max-width:none;height:150px;object-fit:cover;object-position:18% 0}
 .rail{position:relative;margin-top:70px;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .colonne{position:relative;flex:0 0 calc((100% - 28px)/3);scroll-snap-align:start;min-height:560px}.colonne .scene{position:absolute;inset:0;border-radius:4px 4px 0 0}.colonne .scene img{height:98%;bottom:-9%}
 .colonne:nth-child(odd) .scene{background-image:url(img/domaine.webp)}.colonne:nth-child(even) .scene,.colonne:nth-child(3n) .scene{background-image:url(img/mur.webp)}
@@ -144,7 +144,7 @@ footer{background:var(--vin-fonce);color:#eadbd1;padding:34px var(--gx) max(34px
   .tete-page{grid-template-columns:1fr;padding-top:138px;gap:12px;min-height:0}.tete-page>p{max-width:32ch}.soie.haut{width:100%;height:130px;top:-8px;object-position:100% 0}
   .filtres{gap:4px;padding-top:18px}.filtres button{padding:0 15px}.filtres label{width:100%}.filtres .champ{flex:1}.vin,.edito.haut,.edito.petit,.edito.large{grid-column:1/-1}.edito.petit{display:block}.edito.haut{grid-row:span 2}.edito.large div{width:58%;padding:20px}.mosaique{grid-auto-rows:220px;padding-bottom:44px}
   .fiche{display:block;padding:0}.arche{height:112vw;max-height:66svh;min-height:380px}.arche .ciel{inset:0 6% 0 -10%}.fiche .corps,.achat{padding:24px var(--gx) 0}.radar{margin-inline:auto}.details{grid-template-columns:1fr;padding-top:36px}.details article{grid-template-columns:42% minmax(0,1fr)}
-  #p-moment,#p-selection{display:block}#p-moment .gauche{padding:18px var(--gx) 45vw}.paysage{height:58vw}.droite{padding:0 0 86px}.droite .soie.h{display:none}.droite .soie.b{width:100%;height:110px}.panneau{padding:22px var(--gx)}.choix{grid-template-columns:1fr 1fr}.carte{min-height:196px}.carte span{font-size:20px;min-height:66px}.choix.mots3{grid-template-columns:1fr}.choix.mots3 .carte{min-height:132px;flex-direction:row}.choix.mots3 .carte img{height:100%;width:42%;flex:none}.pas span{display:none}.pas [aria-current] span{display:inline}.verdict{grid-template-columns:1fr}.verdict .scene{min-height:300px}
+  #p-moment,#p-selection{display:block}#p-moment .gauche{padding:18px var(--gx) 45vw}.paysage{height:58vw}.droite{padding:0 0 86px}.droite .soie.h{display:none}.droite .soie.b{width:100%;height:110px}.panneau{padding:22px var(--gx)}.choix{grid-template-columns:1fr 1fr}.carte:nth-child(5){grid-column:1/-1}.carte{min-height:196px}.carte span{font-size:20px;min-height:66px}.choix.mots3{grid-template-columns:1fr}.choix.mots3 .carte{min-height:132px;flex-direction:row}.choix.mots3 .carte img{height:100%;width:42%;flex:none}.pas span{display:none}.pas [aria-current] span{display:inline}.verdict{grid-template-columns:1fr}.verdict .scene{min-height:300px}
   #p-selection .gauche{padding:18px var(--gx) 34px}#p-selection .soie{display:none}.rail{margin:0;padding:0 var(--gx) 44px;scroll-padding-left:var(--gx)}.colonne{flex-basis:78%;min-height:430px}
 }
 @media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
@@ -215,7 +215,7 @@ const FOND={Rouge:'mur',Blanc:'mur','Rosé':'mur',Bulles:'mur'};
 const scene=(v,fond)=>`<a class="scene" href="#vin-${v.id}" style="background-image:url(${im(fond||FOND[v.type])})" tabindex="-1" aria-hidden="true"><img src="${im('b-'+v.id)}" alt=""></a>`;
 
 // ---------- la cave
-$('filtres').innerHTML=['Tous','Rouge','Blanc','Rosé','Bulles'].map(t=>`<button data-type="${t}">${t==='Tous'?'Tous les vins':t}</button>`).join('')+`<label><input class="champ" id="q" type="search" placeholder="Nom, région, cépage" aria-label="Chercher"></label><select class="champ" id="tri" aria-label="Trier"><option value="maison">Ordre de la maison</option><option value="prix">Prix croissant</option><option value="an">Du plus ancien</option></select>`;
+$('filtres').innerHTML=['Tous','Rouge','Blanc','Rosé','Bulles'].map(t=>`<button data-type="${t}">${t}</button>`).join('')+`<label><input class="champ" id="q" type="search" placeholder="Nom, région, cépage" aria-label="Chercher"></label><select class="champ" id="tri" aria-label="Trier"><option value="maison">Ordre de la maison</option><option value="prix">Prix croissant</option><option value="an">Du plus ancien</option></select>`;
 const plat=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 function cave(){
   document.querySelectorAll('[data-type]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.type===type));
